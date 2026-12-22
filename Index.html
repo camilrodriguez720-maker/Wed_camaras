@@ -899,11 +899,11 @@ Si el cliente pregunta por instalación, da un estimado orientativo y sugiérele
     }
 
     async function callGeminiAPI(contents) {
-      const apiKey = "AQ.Ab8RN6J3n84mzrmkCPnwpptCcGcYhH5ktVt6FTIvF2DTIlrIng";
+      const apiKey = "N6J3n84mzrmkCPnwpptCcGcYhH5ktVt6FTIvF2DTIlrIng";
       const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash-preview:generateContent?key=${apiKey}`;
 
       const payload = {
-        contents,
+        contents,0
         systemInstruction: {
           parts: [{ text: SYSTEM_INSTRUCTION }]
         }
