@@ -1,0 +1,965 @@
+```html
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Seguridad Digital y CCTV | Tienda Online</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Fuente Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            navy: '#061B3A',
+            royal: '#0056B3',
+            royalHover: '#004494',
+          },
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    body { font-family: 'Inter', sans-serif; }
+    /* Estilo personalizado para el range slider */
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      height: 6px;
+      border-radius: 999px;
+      background: #cbd5e1;
+      outline: none;
+    }
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: #0056B3;
+      border: 3px solid #ffffff;
+      box-shadow: 0 1px 4px rgba(6, 27, 58, 0.35);
+      cursor: pointer;
+    }
+    input[type="range"]::-moz-range-thumb {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: #0056B3;
+      border: 3px solid #ffffff;
+      box-shadow: 0 1px 4px rgba(6, 27, 58, 0.35);
+      cursor: pointer;
+    }
+    /* Animación sutil para el drawer */
+    .drawer-transition {
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased flex flex-col min-h-screen">
+
+  <!-- =========================================================
+       HEADER / NAVEGACIÓN PRINCIPAL
+       ========================================================= -->
+  <header class="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-slate-200 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+
+        <!-- Logo Corporativo Grande (Escudo + Cámara CCTV) -->
+        <div class="flex items-center justify-between gap-4">
+          <a href="#catalogo" class="flex items-center gap-3 group shrink-0">
+            <!-- Logo oficial exacto: guarda tu imagen como 93934_4.jpg en la misma carpeta del HTML -->
+            <img
+              src="93934_4.jpg"
+              alt="Seguridad Digital y CCTV"
+              class="h-20 sm:h-24 md:h-28 w-auto object-contain rounded-lg"
+            />
+          </a>
+
+          <!-- Botón Carrito en móvil -->
+          <button
+            type="button"
+            onclick="toggleCart(true)"
+            class="lg:hidden relative inline-flex items-center gap-1.5 bg-royal hover:bg-royalHover text-white px-3 py-2 rounded-xl text-sm font-semibold shadow-sm transition cursor-pointer"
+          >
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13l-1.5 7h13M10 21a1 1 0 100-2 1 1 0 000 2zm7 0a1 1 0 100-2 1 1 0 000 2z"/>
+            </svg>
+            <span id="cartCountMobile" class="bg-navy text-white text-xs font-bold px-1.5 py-0.5 rounded-full">0</span>
+          </button>
+        </div>
+
+        <!-- Enlaces + Buscador + Acciones -->
+        <div class="flex flex-col md:flex-row md:items-center gap-3 flex-1 lg:justify-end">
+          <!-- Navegación -->
+          <nav class="hidden md:flex items-center gap-5 text-sm font-semibold text-slate-700 mr-2">
+            <a href="#catalogo" class="hover:text-royal transition">Inicio</a>
+            <a href="#filtros" class="hover:text-royal transition">Categorías</a>
+            <a href="#servicios" class="hover:text-royal transition">Servicios</a>
+          </nav>
+
+          <!-- Buscador en tiempo real -->
+          <div class="relative flex-1 max-w-md">
+            <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 10.5a6.5 6.5 0 11-13 0 6.5 6.5 0 0113 0z"/>
+            </svg>
+            <input
+              type="text"
+              id="searchInput"
+              placeholder="Buscar por nombre de cámara, DVR, marca..."
+              class="w-full pl-10 pr-4 py-2 text-sm bg-slate-100 border border-slate-200 rounded-full focus:bg-white focus:border-royal focus:ring-2 focus:ring-royal/20 outline-none transition"
+            />
+          </div>
+
+          <!-- Botón Carrito (Desktop) -->
+          <button
+            type="button"
+            onclick="toggleCart(true)"
+            class="hidden lg:inline-flex items-center gap-2 bg-royal hover:bg-royalHover text-white px-4 py-2 rounded-full text-sm font-semibold shadow-sm transition cursor-pointer shrink-0"
+          >
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13l-1.5 7h13M10 21a1 1 0 100-2 1 1 0 000 2zm7 0a1 1 0 100-2 1 1 0 000 2z"/>
+            </svg>
+            <span>Carrito</span>
+            <span id="cartCountDesktop" class="bg-white text-royal text-xs font-extrabold px-2 py-0.5 rounded-full">0</span>
+          </button>
+
+          <!-- Botones de Sesión -->
+          <div class="hidden sm:flex items-center gap-2 shrink-0">
+            <button type="button" onclick="mostrarAuthModal('Iniciar Sesión')" class="px-3.5 py-2 rounded-xl text-xs font-semibold text-white bg-navy hover:bg-navy/90 transition cursor-pointer">
+              Iniciar Sesión
+            </button>
+            <button type="button" onclick="mostrarAuthModal('Crear Cuenta')" class="px-3.5 py-2 rounded-xl text-xs font-semibold text-royal bg-blue-50 border border-royal/25 hover:bg-blue-100 transition cursor-pointer">
+              Crear Cuenta
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- =========================================================
+       CONTENIDO PRINCIPAL (FILTROS + CATÁLOGO)
+       ========================================================= -->
+  <main id="catalogo" class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8">
+
+    <!-- Encabezado de sección -->
+    <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-3 mb-6">
+      <div>
+        <div class="inline-flex items-center gap-1.5 text-xs font-semibold text-royal bg-blue-50 border border-blue-100 px-3 py-1 rounded-full mb-2">
+          <span class="w-2 h-2 rounded-full bg-royal"></span>
+          Catálogo oficial • Envíos a Bogotá y toda Colombia
+        </div>
+        <h1 class="text-2xl sm:text-3xl font-extrabold text-navy tracking-tight">
+          Productos de la tienda
+        </h1>
+      </div>
+      <div class="text-sm text-slate-500">
+        Mostrando <span id="resultCount" class="font-bold text-navy">8</span> productos disponibles
+      </div>
+    </div>
+
+    <div class="flex flex-col lg:flex-row gap-6 items-start">
+
+      <!-- BARRA LATERAL DE FILTROS -->
+      <aside id="filtros" class="w-full lg:w-72 shrink-0 bg-white rounded-2xl border border-slate-200/80 shadow-sm p-5 lg:sticky lg:top-24 space-y-6">
+        <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+          <h2 class="text-base font-bold text-navy flex items-center gap-2">
+            <svg class="w-4 h-4 text-royal" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 4h18M6 12h12m-9 8h6"/>
+            </svg>
+            Filtros
+          </h2>
+          <button type="button" onclick="limpiarFiltros()" class="text-xs font-semibold text-royal hover:underline cursor-pointer">
+            Limpiar todo
+          </button>
+        </div>
+
+        <!-- Filtro de Precio -->
+        <div>
+          <h3 class="text-sm font-bold text-slate-800 mb-2 flex items-center gap-1.5">
+            <span>$</span> Por precio (COP)
+          </h3>
+          <p id="priceRangeLabel" class="text-xs text-slate-500 mb-3">$ 0 - $ 500.000</p>
+          <div class="grid grid-cols-2 gap-2 mb-3">
+            <div>
+              <label class="block text-[10px] font-semibold text-slate-500 mb-1">Mínimo</label>
+              <input
+                type="number"
+                id="minPriceInput"
+                value="0"
+                min="0"
+                max="500000"
+                step="10000"
+                class="w-full px-2.5 py-1.5 text-xs border border-slate-200 rounded-lg focus:border-royal outline-none"
+              />
+            </div>
+            <div>
+              <label class="block text-[10px] font-semibold text-slate-500 mb-1">Máximo</label>
+              <input
+                type="number"
+                id="maxPriceInput"
+                value="500000"
+                min="0"
+                max="500000"
+                step="10000"
+                class="w-full px-2.5 py-1.5 text-xs border border-slate-200 rounded-lg focus:border-royal outline-none"
+              />
+            </div>
+          </div>
+          <input
+            type="range"
+            id="maxPriceSlider"
+            min="50000"
+            max="500000"
+            step="10000"
+            value="500000"
+            class="w-full"
+          />
+        </div>
+
+        <!-- Filtro de Ofertas -->
+        <div class="border-t border-slate-100 pt-4">
+          <h3 class="text-sm font-bold text-slate-800 mb-2.5 flex items-center gap-1.5">
+            <svg class="w-4 h-4 text-royal" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M7 7h.01M17 17h.01M19 5L5 19"/>
+            </svg>
+            Ofertas
+          </h3>
+          <label class="flex items-center gap-2.5 text-sm text-slate-700 cursor-pointer hover:text-royal">
+            <input type="checkbox" id="offersOnlyCheckbox" class="w-4 h-4 rounded border-slate-300 text-royal focus:ring-royal cursor-pointer" />
+            <span>Solo productos en oferta</span>
+          </label>
+        </div>
+
+        <!-- Filtro de Categorías -->
+        <div class="border-t border-slate-100 pt-4">
+          <h3 class="text-sm font-bold text-slate-800 mb-2.5">Categorías</h3>
+          <div class="space-y-2 text-sm text-slate-700">
+            <label class="flex items-center gap-2.5 cursor-pointer hover:text-royal">
+              <input type="checkbox" name="category" value="Cámaras IP" class="category-checkbox w-4 h-4 rounded border-slate-300 text-royal focus:ring-royal cursor-pointer" />
+              <span>Cámaras IP</span>
+            </label>
+            <label class="flex items-center gap-2.5 cursor-pointer hover:text-royal">
+              <input type="checkbox" name="category" value="Cámaras Domo" class="category-checkbox w-4 h-4 rounded border-slate-300 text-royal focus:ring-royal cursor-pointer" />
+              <span>Cámaras Domo</span>
+            </label>
+            <label class="flex items-center gap-2.5 cursor-pointer hover:text-royal">
+              <input type="checkbox" name="category" value="Grabadores DVR/XVR" class="category-checkbox w-4 h-4 rounded border-slate-300 text-royal focus:ring-royal cursor-pointer" />
+              <span>Grabadores DVR/XVR</span>
+            </label>
+            <label class="flex items-center gap-2.5 cursor-pointer hover:text-royal">
+              <input type="checkbox" name="category" value="Control de Acceso" class="category-checkbox w-4 h-4 rounded border-slate-300 text-royal focus:ring-royal cursor-pointer" />
+              <span>Control de Acceso</span>
+            </label>
+            <label class="flex items-center gap-2.5 cursor-pointer hover:text-royal">
+              <input type="checkbox" name="category" value="Accesorios/Redes" class="category-checkbox w-4 h-4 rounded border-slate-300 text-royal focus:ring-royal cursor-pointer" />
+              <span>Accesorios/Redes</span>
+            </label>
+          </div>
+        </div>
+
+        <!-- Localización cercana -->
+        <div class="border-t border-slate-100 pt-4">
+          <h3 class="text-sm font-bold text-slate-800 mb-2.5 flex items-center gap-1.5">
+            <svg class="w-4 h-4 text-royal" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 21s-6-5.686-6-10a6 6 0 1112 0c0 4.314-6 10-6 10z"/>
+              <circle cx="12" cy="11" r="2"/>
+            </svg>
+            Localización cercana
+          </h3>
+          <select
+            id="locationSelect"
+            class="w-full px-3 py-2 text-xs font-medium bg-slate-50 border border-slate-200 rounded-xl focus:border-royal outline-none"
+          >
+            <option value="Todos">Todos los departamentos</option>
+            <option value="Bogotá, D.C.">Bogotá, D.C. (Entrega 24h)</option>
+            <option value="Cundinamarca">Cundinamarca</option>
+            <option value="Otros">Otros departamentos</option>
+          </select>
+        </div>
+
+        <!-- Tarjeta de Garantía -->
+        <div class="bg-navy text-white rounded-xl p-4 text-xs space-y-1.5">
+          <div class="font-bold text-sm flex items-center gap-1.5">
+            <span>🛡️</span> Asesoría experta
+          </div>
+          <p class="text-blue-100/90 leading-relaxed">
+            10 años de experiencia en venta, instalación y mantenimiento de CCTV en Bogotá, D.C.
+          </p>
+        </div>
+      </aside>
+
+      <!-- CUADRÍCULA DE PRODUCTOS -->
+      <section class="flex-1 w-full">
+        <div id="productGrid" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-5">
+          <!-- Renderizado dinámicamente por JavaScript -->
+        </div>
+
+        <!-- Estado vacío cuando no hay resultados -->
+        <div id="emptyState" class="hidden bg-white rounded-2xl border border-slate-200 p-10 text-center">
+          <div class="text-4xl mb-3">🔍</div>
+          <h3 class="text-lg font-bold text-navy mb-1">No encontramos productos</h3>
+          <p class="text-sm text-slate-500 mb-4">Intenta ajustar el rango de precio, las categorías o la búsqueda.</p>
+          <button type="button" onclick="limpiarFiltros()" class="px-5 py-2.5 bg-royal hover:bg-royalHover text-white text-sm font-semibold rounded-xl transition cursor-pointer">
+            Restablecer filtros
+          </button>
+        </div>
+      </section>
+    </div>
+
+    <!-- =========================================================
+         APARTADO: INSTALACIÓN Y MANTENIMIENTO
+         ========================================================= -->
+    <section id="servicios" class="mt-14 bg-white rounded-3xl border border-slate-200/80 shadow-sm p-6 sm:p-10">
+      <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-4 mb-8">
+        <div>
+          <span class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-royal bg-blue-50 border border-blue-100 px-3 py-1 rounded-full mb-3">
+            🛠️ Servicio Técnico Especializado
+          </span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-navy tracking-tight">
+            Instalación y Mantenimiento de CCTV
+          </h2>
+          <p class="text-sm text-slate-500 mt-1.5 max-w-2xl">
+            Brindamos soporte integral para hogares, negocios y empresas en Bogotá, D.C. y alrededores, asegurando que tus cámaras funcionen 24/7 sin interrupciones.
+          </p>
+        </div>
+        <a
+          href="https://wa.me/573000000000?text=Hola%20Seguridad%20Digital%20y%20CCTV%2C%20quiero%20agendar%20una%20visita%20t%C3%A9cnica%20de%20instalaci%C3%B3n%20o%20mantenimiento."
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center justify-center gap-2 px-5 py-3 bg-[#25D366] hover:bg-[#1ebe5d] text-white text-sm font-bold rounded-xl shadow-sm transition shrink-0"
+        >
+          <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M20.52 3.48A11.86 11.86 0 0012.06 0C5.5 0 .16 5.34.16 11.9c0 2.1.55 4.15 1.59 5.96L0 24l6.33-1.66a11.87 11.87 0 005.73 1.46h.01c6.56 0 11.9-5.34 11.9-11.9 0-3.18-1.24-6.17-3.45-8.42zM12.07 21.8h-.01a9.87 9.87 0 01-5.03-1.38l-.36-.21-3.76.98 1-3.66-.24-.38a9.88 9.88 0 01-1.51-5.25c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.12 1.03 6.99 2.9a9.82 9.82 0 012.9 6.99c0 5.46-4.44 9.9-9.88 9.9zm5.43-7.41c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.48-1.76-1.66-2.06-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.21 3.07.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.22 1.36.19 1.87.12.57-.08 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.42-.07-.12-.27-.2-.57-.35z"/>
+          </svg>
+          <span>Agendar visita técnica</span>
+        </a>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <!-- Tarjeta 1: Instalación Profesional -->
+        <div class="bg-slate-50 rounded-2xl border border-slate-200/80 p-6 flex flex-col justify-between hover:border-royal/40 transition">
+          <div>
+            <div class="w-12 h-12 rounded-xl bg-navy text-white flex items-center justify-center text-xl mb-4 shadow-sm">
+              📹
+            </div>
+            <h3 class="text-lg font-bold text-navy mb-2">Instalación Profesional</h3>
+            <p class="text-xs text-slate-600 leading-relaxed mb-4">
+              Montaje limpio y seguro de cámaras IP, Domo, Bullet, grabadores DVR/XVR y racks de comunicaciones.
+            </p>
+            <ul class="space-y-2 text-xs text-slate-700">
+              <li class="flex items-start gap-2">
+                <span class="text-royal font-bold">✓</span>
+                <span>Cableado estructurado y canalización estética.</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <span class="text-royal font-bold">✓</span>
+                <span>Ubicación estratégica para eliminar puntos ciegos.</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <span class="text-royal font-bold">✓</span>
+                <span>Pruebas de grabación y entrega con garantía.</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Tarjeta 2: Mantenimiento Preventivo y Correctivo -->
+        <div class="bg-slate-50 rounded-2xl border border-slate-200/80 p-6 flex flex-col justify-between hover:border-royal/40 transition">
+          <div>
+            <div class="w-12 h-12 rounded-xl bg-royal text-white flex items-center justify-center text-xl mb-4 shadow-sm">
+              🔧
+            </div>
+            <h3 class="text-lg font-bold text-navy mb-2">Mantenimiento Preventivo y Correctivo</h3>
+            <p class="text-xs text-slate-600 leading-relaxed mb-4">
+              Revisión técnica periódica para prolongar la vida útil de tus equipos y reparar fallas de video o energía.
+            </p>
+            <ul class="space-y-2 text-xs text-slate-700">
+              <li class="flex items-start gap-2">
+                <span class="text-royal font-bold">✓</span>
+                <span>Limpieza de lentes, conectores BNC/RJ45 y gabinetes.</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <span class="text-royal font-bold">✓</span>
+                <span>Revisión de fuentes de poder y estado del disco duro.</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <span class="text-royal font-bold">✓</span>
+                <span>Diagnóstico y cambio de cableado o cámaras dañadas.</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Tarjeta 3: Monitoreo Remoto por Internet -->
+        <div class="bg-slate-50 rounded-2xl border border-slate-200/80 p-6 flex flex-col justify-between hover:border-royal/40 transition">
+          <div>
+            <div class="w-12 h-12 rounded-xl bg-navy text-white flex items-center justify-center text-xl mb-4 shadow-sm">
+              📱
+            </div>
+            <h3 class="text-lg font-bold text-navy mb-2">Configuración Remota</h3>
+            <p class="text-xs text-slate-600 leading-relaxed mb-4">
+              Controla tu hogar, negocio o empresa desde cualquier lugar a través de internet en tu celular o computador.
+            </p>
+            <ul class="space-y-2 text-xs text-slate-700">
+              <li class="flex items-start gap-2">
+                <span class="text-royal font-bold">✓</span>
+                <span>Configuración en apps móviles (iOS y Android).</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <span class="text-royal font-bold">✓</span>
+                <span>Alertas de detección de movimiento en tiempo real.</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <span class="text-royal font-bold">✓</span>
+                <span>Respaldo de grabaciones y usuarios seguros.</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =========================================================
+       BOTÓN FLOTANTE DE ASISTENTE IA (GEMINI)
+       ========================================================= -->
+  <a
+    href="https://gemini.google.com/app"
+    target="_blank"
+    rel="noopener noreferrer"
+    aria-label="Asistente IA en Gemini"
+    title="Consultar con Asistente IA (Gemini)"
+    class="fixed bottom-24 right-5 z-30 h-12 px-4 rounded-full bg-gradient-to-r from-navy to-royal hover:from-royal hover:to-navy text-white shadow-lg flex items-center gap-2 transition transform hover:scale-105 border border-white/20"
+  >
+    <svg class="w-5 h-5 text-blue-200" fill="currentColor" viewBox="0 0 24 24">
+      <path d="M12 2L14.8 9.2L22 12L14.8 14.8L12 22L9.2 14.8L2 12L9.2 9.2L12 2Z"/>
+    </svg>
+    <span class="text-xs font-bold tracking-wide">Asistente IA</span>
+  </a>
+
+  <!-- =========================================================
+       BOTÓN FLOTANTE DE WHATSAPP
+       ========================================================= -->
+  <a
+    href="https://wa.me/573000000000?text=Hola%20Seguridad%20Digital%20y%20CCTV%2C%20quiero%20asesor%C3%ADa%20sobre%20c%C3%A1maras%20y%20equipos."
+    target="_blank"
+    rel="noopener"
+    aria-label="Chatear por WhatsApp"
+    class="fixed bottom-5 right-5 z-30 w-14 h-14 rounded-full bg-[#25D366] hover:bg-[#1ebe5d] text-white shadow-lg flex items-center justify-center transition transform hover:scale-105"
+  >
+    <svg class="w-8 h-8" fill="currentColor" viewBox="0 0 24 24">
+      <path d="M20.52 3.48A11.86 11.86 0 0012.06 0C5.5 0 .16 5.34.16 11.9c0 2.1.55 4.15 1.59 5.96L0 24l6.33-1.66a11.87 11.87 0 005.73 1.46h.01c6.56 0 11.9-5.34 11.9-11.9 0-3.18-1.24-6.17-3.45-8.42zM12.07 21.8h-.01a9.87 9.87 0 01-5.03-1.38l-.36-.21-3.76.98 1-3.66-.24-.38a9.88 9.88 0 01-1.51-5.25c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.12 1.03 6.99 2.9a9.82 9.82 0 012.9 6.99c0 5.46-4.44 9.9-9.88 9.9zm5.43-7.41c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.48-1.76-1.66-2.06-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.21 3.07.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.22 1.36.19 1.87.12.57-.08 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.42-.07-.12-.27-.2-.57-.35z"/>
+    </svg>
+  </a>
+
+  <!-- Toast de notificación -->
+  <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 bg-navy text-white text-xs sm:text-sm font-semibold px-5 py-2.5 rounded-full shadow-xl opacity-0 pointer-events-none transition-opacity duration-200">
+    Producto agregado al carrito
+  </div>
+
+  <!-- =========================================================
+       LÓGICA JAVASCRIPT (CATÁLOGO, FILTROS, CARRITO, CUPÓN)
+       ========================================================= -->
+  <script>
+    // Catálogo EXACTO con los 8 productos y precios de tus capturas
+    const products = [
+      {
+        id: 1,
+        name: "Cámara de Seguridad Imou Cruiser SC doble lente",
+        price: 305000,
+        category: "Cámaras IP",
+        brand: "Imou",
+        offer: false,
+        location: "Bogotá, D.C.",
+        image: "imou-cruiser-doble-lente.jpg",
+        svgType: "ptzDual",
+        desc: "Doble lente exterior, visión nocturna a color y seguimiento inteligente."
+      },
+      {
+        id: 2,
+        name: "Cámara de Seguridad Imou Cruiser SC Robotica Exterior",
+        price: 205000,
+        category: "Cámaras IP",
+        brand: "Imou",
+        offer: false,
+        location: "Bogotá, D.C.",
+        image: "imou-cruiser-robotica.jpg",
+        svgType: "ptz",
+        desc: "Giro 360°, audio bidireccional y resistencia a intemperie."
+      },
+      {
+        id: 3,
+        name: "Cámara de Seguridad Imou Ranger Mini Ip Robotica Con Microfono",
+        price: 135000,
+        category: "Cámaras IP",
+        brand: "Imou",
+        offer: false,
+        location: "Bogotá, D.C.",
+        image: "imou-ranger-mini.jpg",
+        svgType: "mini",
+        desc: "Ideal para interiores, monitoreo desde app móvil y micrófono integrado."
+      },
+      {
+        id: 4,
+        name: "Cámara Domo Dahua Full Color 2mp Con Audio 20m Luz Blanca Blanco",
+        price: 99000,
+        category: "Cámaras Domo",
+        brand: "Dahua",
+        offer: false,
+        location: "Bogotá, D.C.",
+        image: "dahua-domo-full-color.jpg",
+        svgType: "domeColor",
+        desc: "Imagen a color 24/7 con luz blanca integrada hasta 20 metros."
+      },
+      {
+        id: 5,
+        name: "Cámara de Seguridad Dahua Tipo Domo 2mp 1080p",
+        price: 69000,
+        category: "Cámaras Domo",
+        brand: "Dahua",
+        offer: false,
+        location: "Bogotá, D.C.",
+        image: "dahua-domo-1080p.jpg",
+        svgType: "dome",
+        desc: "Alta definición Full HD 1080p para hogar y negocio."
+      },
+      {
+        id: 6,
+        name: "Gabinete de Rack con Puerta y Cerradura con 2 llaves",
+        price: 59000,
+        category: "Accesorios/Redes",
+        brand: "Rack",
+        offer: false,
+        location: "Bogotá, D.C.",
+        image: "gabinete-rack.jpg",
+        svgType: "rack",
+        desc: "Protección metálica ventilada para DVR, NVR y fuentes de poder."
+      },
+      {
+        id: 7,
+        name: "Abrepuertas Eléctrico 110v Magne",
+        price: 89000,
+        category: "Control de Acceso",
+        brand: "Magne",
+        offer: false,
+        location: "Bogotá, D.C.",
+        image: "abrepuertas-magne-110v.jpg",
+        svgType: "lock",
+        desc: "Cantonera eléctrica 110V ideal para portones y control de acceso."
+      },
+      {
+        id: 8,
+        name: "Grabador Dahua DVR/XVR de 4 canales metallico compatible con camaras de audio bidireccional",
+        price: 189000,
+        category: "Grabadores DVR/XVR",
+        brand: "Dahua",
+        offer: false,
+        location: "Bogotá, D.C.",
+        image: "dvr-dahua-4ch.jpg",
+        svgType: "dvr",
+        desc: "Chasis metálico profesional con soporte remoto por internet."
+      }
+    ];
+
+    // Estado del carrito y cupón
+    // Estado del carrito
+    let cart = [];
+
+    // Formateador de moneda COP
+    function formatCOP(value) {
+      return "$ " + value.toLocaleString("es-CO");
+    }
+
+    // Ilustraciones técnicas SVG limpias por tipo de producto
+    function getProductSVG(type) {
+      const svgs = {
+        ptzDual: `
+          <svg viewBox="0 0 180 140" class="w-40 h-32">
+            <rect x="65" y="18" width="50" height="32" rx="10" fill="#061B3A"/>
+            <rect x="42" y="10" width="8" height="34" rx="4" fill="#0056B3"/>
+            <rect x="130" y="10" width="8" height="34" rx="4" fill="#0056B3"/>
+            <circle cx="90" cy="34" r="9" fill="#1e293b" stroke="#60a5fa" stroke-width="2"/>
+            <rect x="58" y="54" width="64" height="58" rx="28" fill="#e2e8f0" stroke="#cbd5e1" stroke-width="3"/>
+            <circle cx="90" cy="84" r="18" fill="#061B3A"/>
+            <circle cx="90" cy="84" r="8" fill="#0056B3"/>
+            <circle cx="93" cy="81" r="2.5" fill="#fff"/>
+            <circle cx="72" cy="100" r="3" fill="#ef4444"/>
+            <circle cx="108" cy="100" r="3" fill="#3b82f6"/>
+          </svg>`,
+        ptz: `
+          <svg viewBox="0 0 180 140" class="w-40 h-32">
+            <rect x="48" y="16" width="8" height="36" rx="4" fill="#0056B3"/>
+            <rect x="124" y="16" width="8" height="36" rx="4" fill="#0056B3"/>
+            <path d="M58 46 h64 v38 a32 32 0 0 1 -64 0 z" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="3"/>
+            <circle cx="90" cy="82" r="19" fill="#061B3A"/>
+            <circle cx="90" cy="82" r="9" fill="#0056B3"/>
+            <circle cx="94" cy="78" r="2.5" fill="#fff"/>
+            <rect x="64" y="34" width="52" height="16" rx="6" fill="#e2e8f0" stroke="#cbd5e1" stroke-width="2"/>
+          </svg>`,
+        mini: `
+          <svg viewBox="0 0 180 140" class="w-40 h-32">
+            <rect x="66" y="102" width="48" height="12" rx="6" fill="#061B3A"/>
+            <ellipse cx="90" cy="64" rx="34" ry="40" fill="#f8fafc" stroke="#cbd5e1" stroke-width="3"/>
+            <circle cx="90" cy="58" r="18" fill="#061B3A"/>
+            <circle cx="90" cy="58" r="7" fill="#0056B3"/>
+            <circle cx="93" cy="55" r="2" fill="#fff"/>
+            <circle cx="90" cy="86" r="3" fill="#22c55e"/>
+          </svg>`,
+        domeColor: `
+          <svg viewBox="0 0 180 140" class="w-40 h-32">
+            <ellipse cx="90" cy="40" rx="52" ry="14" fill="#cbd5e1"/>
+            <path d="M40 40 h100 c0 50 -20 74 -50 74 s-50 -24 -50 -74z" fill="#f8fafc" stroke="#cbd5e1" stroke-width="3"/>
+            <rect x="66" y="58" width="48" height="30" rx="12" fill="#061B3A"/>
+            <circle cx="90" cy="73" r="10" fill="#0056B3"/>
+            <circle cx="93" cy="70" r="2.5" fill="#fff"/>
+            <rect x="74" y="94" width="32" height="8" rx="4" fill="#fef08a" stroke="#eab308" stroke-width="1.5"/>
+          </svg>`,
+        dome: `
+          <svg viewBox="0 0 180 140" class="w-40 h-32">
+            <ellipse cx="90" cy="42" rx="50" ry="14" fill="#cbd5e1"/>
+            <path d="M42 42 h96 c0 48 -18 70 -48 70 s-48 -22 -48 -70z" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="3"/>
+            <circle cx="90" cy="76" r="20" fill="#061B3A"/>
+            <circle cx="90" cy="76" r="9" fill="#0056B3"/>
+            <circle cx="93" cy="73" r="2.5" fill="#fff"/>
+          </svg>`,
+        rack: `
+          <svg viewBox="0 0 180 140" class="w-40 h-32">
+            <rect x="36" y="28" width="108" height="82" rx="8" fill="#061B3A"/>
+            <rect x="46" y="38" width="88" height="62" rx="4" fill="#1e293b" stroke="#475569" stroke-width="2"/>
+            <line x1="56" y1="54" x2="108" y2="54" stroke="#64748b" stroke-width="4" stroke-linecap="round"/>
+            <line x1="56" y1="68" x2="108" y2="68" stroke="#64748b" stroke-width="4" stroke-linecap="round"/>
+            <line x1="56" y1="82" x2="108" y2="82" stroke="#64748b" stroke-width="4" stroke-linecap="round"/>
+            <circle cx="122" cy="69" r="6" fill="#0056B3" stroke="#93c5fd" stroke-width="2"/>
+          </svg>`,
+        lock: `
+          <svg viewBox="0 0 180 140" class="w-40 h-32">
+            <rect x="42" y="38" width="96" height="62" rx="18" fill="#061B3A"/>
+            <rect x="52" y="46" width="76" height="46" rx="12" fill="#1e293b"/>
+            <text x="90" y="75" text-anchor="middle" fill="#fbbf24" font-size="14" font-weight="bold">110V</text>
+            <circle cx="138" cy="69" r="10" fill="none" stroke="#94a3b8" stroke-width="3"/>
+          </svg>`,
+        dvr: `
+          <svg viewBox="0 0 180 140" class="w-40 h-32">
+            <rect x="22" y="50" width="136" height="44" rx="6" fill="#061B3A"/>
+            <rect x="28" y="56" width="124" height="32" rx="4" fill="#1e293b"/>
+            <circle cx="42" cy="72" r="3" fill="#22c55e"/>
+            <circle cx="54" cy="72" r="3" fill="#0056B3"/>
+            <circle cx="66" cy="72" r="3" fill="#0056B3"/>
+            <rect x="116" y="67" width="24" height="10" rx="2" fill="#475569"/>
+          </svg>`,
+        bullet: `
+          <svg viewBox="0 0 180 140" class="w-40 h-32">
+            <rect x="42" y="50" width="82" height="34" rx="8" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="3"/>
+            <polygon points="124,52 146,44 146,90 124,82" fill="#061B3A"/>
+            <circle cx="139" cy="67" r="7" fill="#0056B3"/>
+            <rect x="52" y="84" width="10" height="22" rx="3" fill="#64748b"/>
+            <rect x="40" y="102" width="34" height="8" rx="4" fill="#061B3A"/>
+          </svg>`,
+        hdd: `
+          <svg viewBox="0 0 180 140" class="w-40 h-32">
+            <rect x="46" y="24" width="88" height="92" rx="10" fill="#6b21a8"/>
+            <rect x="54" y="34" width="72" height="58" rx="6" fill="#f8fafc"/>
+            <text x="90" y="62" text-anchor="middle" fill="#6b21a8" font-size="16" font-weight="extrabold">1 TB</text>
+            <text x="90" y="78" text-anchor="middle" fill="#475569" font-size="9" font-weight="bold">CCTV 24/7</text>
+          </svg>`,
+        kit: `
+          <svg viewBox="0 0 180 140" class="w-40 h-32">
+            <rect x="28" y="66" width="124" height="34" rx="5" fill="#061B3A"/>
+            <circle cx="44" cy="83" r="3" fill="#22c55e"/>
+            <rect x="38" y="30" width="28" height="22" rx="8" fill="#e2e8f0" stroke="#94a3b8" stroke-width="2"/>
+            <rect x="76" y="30" width="28" height="22" rx="8" fill="#e2e8f0" stroke="#94a3b8" stroke-width="2"/>
+            <rect x="114" y="30" width="28" height="22" rx="8" fill="#e2e8f0" stroke="#94a3b8" stroke-width="2"/>
+            <circle cx="52" cy="41" r="6" fill="#0056B3"/>
+            <circle cx="90" cy="41" r="6" fill="#0056B3"/>
+            <circle cx="128" cy="41" r="6" fill="#0056B3"/>
+          </svg>`,
+        power: `
+          <svg viewBox="0 0 180 140" class="w-40 h-32">
+            <rect x="44" y="36" width="92" height="68" rx="10" fill="#334155"/>
+            <rect x="54" y="46" width="72" height="48" rx="6" fill="#0f172a"/>
+            <text x="90" y="68" text-anchor="middle" fill="#60a5fa" font-size="14" font-weight="bold">12V 5A</text>
+            <circle cx="90" cy="82" r="4" fill="#22c55e"/>
+          </svg>`
+      };
+      return svgs[type] || svgs.dome;
+    }
+
+    // Renderizar catálogo filtrado
+    function renderProducts() {
+      const search = document.getElementById("searchInput").value.trim().toLowerCase();
+      const minPrice = parseInt(document.getElementById("minPriceInput").value, 10) || 0;
+      const maxPrice = parseInt(document.getElementById("maxPriceInput").value, 10) || 500000;
+      const offersOnly = document.getElementById("offersOnlyCheckbox").checked;
+      const location = document.getElementById("locationSelect").value;
+      const selectedCategories = Array.from(document.querySelectorAll(".category-checkbox:checked")).map(c => c.value);
+
+      const filtered = products.filter(p => {
+        const matchesSearch = p.name.toLowerCase().includes(search) || p.brand.toLowerCase().includes(search) || p.category.toLowerCase().includes(search);
+        const matchesPrice = p.price >= minPrice && p.price <= maxPrice;
+        const matchesOffer = !offersOnly || p.offer;
+        const matchesCategory = selectedCategories.length === 0 || selectedCategories.includes(p.category);
+        const matchesLocation = location === "Todos" || p.location === location;
+        return matchesSearch && matchesPrice && matchesOffer && matchesCategory && matchesLocation;
+      });
+
+      document.getElementById("resultCount").textContent = filtered.length;
+      const grid = document.getElementById("productGrid");
+      const empty = document.getElementById("emptyState");
+
+      if (filtered.length === 0) {
+        grid.innerHTML = "";
+        empty.classList.remove("hidden");
+        return;
+      }
+
+      empty.classList.add("hidden");
+      grid.innerHTML = filtered.map(p => `
+        <article class="bg-white rounded-2xl border border-slate-200/80 shadow-sm hover:shadow-md transition overflow-hidden flex flex-col">
+          <!-- Imagen del producto -->
+          <div class="relative bg-slate-50 h-52 flex items-center justify-center p-2 border-b border-slate-100 overflow-hidden">
+            <span class="absolute top-3 right-3 bg-white/95 text-slate-700 border border-slate-200 text-[10px] font-semibold px-2.5 py-1 rounded-full z-10">${p.brand}</span>
+            <img
+              src="${p.image}"
+              alt="${p.name}"
+              class="w-full h-full object-contain rounded-lg"
+              onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');"
+            />
+            <div class="hidden w-full h-full flex items-center justify-center">
+              ${getProductSVG(p.svgType)}
+            </div>
+          </div>
+          <!-- Información y Precio del producto -->
+          <div class="p-4 flex flex-col flex-1 justify-between gap-3">
+            <div>
+              <span class="inline-block text-[10px] font-bold uppercase tracking-wider text-royal bg-blue-50 border border-blue-100 px-2 py-0.5 rounded-md mb-1.5">${p.category}</span>
+              <h3 class="text-sm font-bold text-navy leading-snug line-clamp-2">${p.name}</h3>
+              <p class="text-xs text-slate-500 mt-1 line-clamp-2">${p.desc}</p>
+            </div>
+            <div class="pt-3 border-t border-slate-100 flex items-center justify-between gap-2">
+              <div>
+                <div class="text-lg font-extrabold text-royal leading-none">${formatCOP(p.price)}</div>
+                <span class="text-[10px] text-slate-400 font-medium">c/u • COP</span>
+              </div>
+              <button
+                type="button"
+                onclick="addToCart(${p.id})"
+                class="px-3.5 py-2 bg-royal hover:bg-royalHover text-white text-xs font-bold rounded-xl shadow-sm transition cursor-pointer shrink-0"
+              >
+                + Agregar
+              </button>
+            </div>
+          </div>
+        </article>
+      `).join("");
+    }
+
+    // Agregar al carrito
+    function addToCart(productId) {
+      const product = products.find(p => p.id === productId);
+      if (!product) return;
+      const existing = cart.find(item => item.id === productId);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        cart.push({ ...product, qty: 1 });
+      }
+      updateCartUI();
+      mostrarToast("Agregado: " + product.name.slice(0, 28) + "...");
+    }
+
+    function changeQty(productId, delta) {
+      const item = cart.find(i => i.id === productId);
+      if (!item) return;
+      item.qty += delta;
+      if (item.qty <= 0) {
+        cart = cart.filter(i => i.id !== productId);
+      }
+      updateCartUI();
+    }
+
+    function updateCartUI() {
+      const totalItems = cart.reduce((acc, i) => acc + i.qty, 0);
+      document.getElementById("cartCountDesktop").textContent = totalItems;
+      document.getElementById("cartCountMobile").textContent = totalItems;
+
+      const container = document.getElementById("cartItemsContainer");
+      if (cart.length === 0) {
+        container.innerHTML = `
+          <div class="text-center py-12 text-slate-400">
+            <div class="text-4xl mb-2">🛒</div>
+            <p class="text-sm font-semibold text-slate-600">Tu carrito está vacío</p>
+            <p class="text-xs mt-1">Agrega cámaras o accesorios para cotizar o comprar.</p>
+          </div>`;
+      } else {
+        container.innerHTML = cart.map(item => `
+          <div class="flex items-center gap-3 bg-white border border-slate-200 rounded-xl p-3">
+            <div class="w-12 h-12 rounded-lg bg-blue-50 flex items-center justify-center shrink-0 text-royal font-extrabold text-xs">
+              CCTV
+            </div>
+            <div class="flex-1 min-w-0">
+              <div class="text-xs font-bold text-navy truncate">${item.name}</div>
+              <div class="text-xs font-semibold text-royal mt-0.5">${formatCOP(item.price)} c/u</div>
+              <div class="flex items-center gap-2 mt-2">
+                <button type="button" onclick="changeQty(${item.id}, -1)" class="w-6 h-6 rounded-md bg-slate-100 hover:bg-slate-200 text-sm font-bold cursor-pointer">-</button>
+                <span class="text-xs font-bold w-5 text-center">${item.qty}</span>
+                <button type="button" onclick="changeQty(${item.id}, 1)" class="w-6 h-6 rounded-md bg-slate-100 hover:bg-slate-200 text-sm font-bold cursor-pointer">+</button>
+              </div>
+            </div>
+            <div class="text-xs font-extrabold text-navy shrink-0">
+              ${formatCOP(item.price * item.qty)}
+            </div>
+          </div>
+        `).join("");
+      }
+
+      const subtotal = cart.reduce((acc, i) => acc + i.price * i.qty, 0);
+      const discount = couponApplied ? Math.round(subtotal * 0.1) : 0;
+      const total = subtotal - discount;
+
+      document.getElementById("cartSubtotal").textContent = formatCOP(subtotal);
+      document.getElementById("cartDiscount").textContent = "- " + formatCOP(discount);
+      document.getElementById("cartTotal").textContent = formatCOP(total);
+      document.getElementById("discountRow").classList.toggle("hidden", !couponApplied || subtotal === 0);
+    }
+
+    function aplicarCupon() {
+      const code = document.getElementById("couponInput").value.trim().toUpperCase();
+      const msg = document.getElementById("couponMessage");
+      msg.classList.remove("hidden", "text-emerald-600", "text-red-600");
+
+      if (code === "BIENVENIDO") {
+        couponApplied = true;
+        msg.textContent = "¡Cupón BIENVENIDO aplicado! Tienes 10% de descuento.";
+        msg.classList.add("text-emerald-600");
+      } else {
+        couponApplied = false;
+        msg.textContent = "Código no válido. Intenta con BIENVENIDO.";
+        msg.classList.add("text-red-600");
+      }
+      updateCartUI();
+    }
+
+    function finalizarPedidoWhatsApp() {
+      if (cart.length === 0) {
+        mostrarToast("Tu carrito está vacío.");
+        return;
+      }
+      const subtotal = cart.reduce((acc, i) => acc + i.price * i.qty, 0);
+      const total = subtotal;
+
+      document.getElementById("cartSubtotal").textContent = formatCOP(subtotal);
+      document.getElementById("cartTotal").textContent = formatCOP(total);
+    }
+
+    function finalizarPedidoWhatsApp() {
+      if (cart.length === 0) {
+        mostrarToast("Tu carrito está vacío.");
+        return;
+      }
+      const total = cart.reduce((acc, i) => acc + i.price * i.qty, 0);
+      const lines = cart.map(i => `• ${i.qty}x ${i.name} (${formatCOP(i.price * i.qty)})`).join("%0A");
+      const text = `Hola Seguridad Digital y CCTV, quiero confirmar este pedido:%0A${lines}%0A%0ATotal: ${formatCOP(total)}`;
+      window.open(`https://wa.me/573000000000?text=${text}`, "_blank");
+    }
+
+    // Drawer toggle
+    function toggleCart(open) {
+      const drawer = document.getElementById("cartDrawer");
+      const overlay = document.getElementById("cartOverlay");
+      if (open) {
+        overlay.classList.remove("hidden");
+        drawer.classList.remove("translate-x-full");
+      } else {
+        overlay.classList.add("hidden");
+        drawer.classList.add("translate-x-full");
+      }
+    }
+
+    // Filtros auxiliares
+    function activarSoloOfertas() {
+      document.getElementById("offersOnlyCheckbox").checked = true;
+      renderProducts();
+      document.getElementById("catalogo").scrollIntoView({ behavior: "smooth" });
+    }
+
+    function limpiarFiltros() {
+      document.getElementById("searchInput").value = "";
+      document.getElementById("minPriceInput").value = 0;
+      document.getElementById("maxPriceInput").value = 500000;
+      document.getElementById("maxPriceSlider").value = 500000;
+      document.getElementById("priceRangeLabel").textContent = "$ 0 - $ 500.000";
+      document.getElementById("offersOnlyCheckbox").checked = false;
+      document.getElementById("locationSelect").value = "Todos";
+      document.querySelectorAll(".category-checkbox").forEach(cb => cb.checked = false);
+      renderProducts();
+    }
+
+    // Modales y Toast
+    function mostrarAuthModal(title) {
+      document.getElementById("authModalTitle").textContent = title;
+      const modal = document.getElementById("authModal");
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+    }
+
+    function cerrarAuthModal() {
+      const modal = document.getElementById("authModal");
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+    }
+
+    let toastTimer;
+    function mostrarToast(message) {
+      const toast = document.getElementById("toast");
+      toast.textContent = message;
+      toast.classList.remove("opacity-0");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.add("opacity-0"), 2200);
+    }
+
+    // Sincronización de eventos
+    document.getElementById("searchInput").addEventListener("input", renderProducts);
+    document.getElementById("offersOnlyCheckbox").addEventListener("change", renderProducts);
+    document.getElementById("locationSelect").addEventListener("change", renderProducts);
+    document.querySelectorAll(".category-checkbox").forEach(cb => cb.addEventListener("change", renderProducts));
+
+    document.getElementById("maxPriceSlider").addEventListener("input", (e) => {
+      const val = parseInt(e.target.value, 10);
+      document.getElementById("maxPriceInput").value = val;
+      const minVal = parseInt(document.getElementById("minPriceInput").value, 10) || 0;
+      document.getElementById("priceRangeLabel").textContent = `${formatCOP(minVal)} - ${formatCOP(val)}`;
+      renderProducts();
+    });
+
+    document.getElementById("minPriceInput").addEventListener("input", () => {
+      const minVal = parseInt(document.getElementById("minPriceInput").value, 10) || 0;
+      const maxVal = parseInt(document.getElementById("maxPriceInput").value, 10) || 500000;
+      document.getElementById("priceRangeLabel").textContent = `${formatCOP(minVal)} - ${formatCOP(maxVal)}`;
+      renderProducts();
+    });
+
+    document.getElementById("maxPriceInput").addEventListener("input", () => {
+      const minVal = parseInt(document.getElementById("minPriceInput").value, 10) || 0;
+      const maxVal = parseInt(document.getElementById("maxPriceInput").value, 10) || 500000;
+      document.getElementById("maxPriceSlider").value = maxVal;
+      document.getElementById("priceRangeLabel").textContent = `${formatCOP(minVal)} - ${formatCOP(maxVal)}`;
+      renderProducts();
+    });
+
+    // Inicializar
+    renderProducts();
+    updateCartUI();
+  </script>
+</body>
+</html>
+```
