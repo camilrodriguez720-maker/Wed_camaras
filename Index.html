@@ -960,6 +960,18 @@
     renderProducts();
     updateCartUI();
   </script>
+  <!-- Cargar la librería de Supabase -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<script>
+  // Reemplaza con tus datos de Supabase
+  const supabaseUrl = 'hbolxiasywvluauovdcw.supabase.co';
+  const supabaseAnonKey = 'sb_publishable_Z3G12XsDGJjv-MjU_cMdDw_PvGd5DuB';
+
+  const { createClient } = supabase;
+  const supabase = createClient(supabaseUrl, supabaseAnonKey);
+</script>
+
 </body>
 </html>
 ```
